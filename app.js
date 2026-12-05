@@ -84,8 +84,10 @@ function ago(ms) {
   if (!ms) return "—";
   const d = (Date.now() - ms) / 1000;
   if (d < 60) return "tikko";
-  if (d < 3600) return Math.floor(d / 60) + " min atpakaļ";
-  if (d < 86400) return Math.floor(d / 3600) + " h atpakaļ";
+  // "pirms 1 minūtes / 21 minūtes", "pirms 5 minūtēm"
+  const one = (n) => n % 10 === 1 && n % 100 !== 11;
+  if (d < 3600) { const n = Math.floor(d / 60); return `pirms ${n} ${one(n) ? "minūtes" : "minūtēm"}`; }
+  if (d < 86400) { const n = Math.floor(d / 3600); return `pirms ${n} ${one(n) ? "stundas" : "stundām"}`; }
   return new Date(ms).toLocaleString("lv-LV", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
