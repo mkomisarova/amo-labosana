@@ -48,12 +48,13 @@ function setConn(s) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = (a, b) => (b ? (100 * a) / b : 0);
 const fmtPct = (x) => (x >= 99.95 || x === 0 ? Math.round(x) : x.toFixed(1)) + "%";
+const darbi = (n) => n + (n % 10 === 1 && n % 100 !== 11 ? " darbs" : " darbi");
 const nDone = (p) => P.filter((k) => p.done && p.done[k]).length;
 
 function pileSort(a, b) {
   const ea = /^eng/i.test(a.name) ? 1 : 0, eb = /^eng/i.test(b.name) ? 1 : 0;
   if (ea !== eb) return ea - eb;
-  return a.name.localeCompare(b.name, "lv", { numeric: true, sensitivity: "base" });
+  return a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" });
 }
 const gradeList = () => [...state.grades.entries()]
   .map(([id, g]) => ({ id, ...g }))
@@ -116,7 +117,7 @@ function statCards(s) {
       <div class="card"><b>${s.units - s.doneUnits}</b><span>uzdevumi atlikuši</span></div>
       <div class="card"><b>${s.fullWorks}</b><span>darbi pilnībā izlaboti</span></div>
       <div class="card"><b>${s.pilesDone}/${s.piles}</b><span>kaudzes pabeigtas</span></div>
-      <div class="card"><b>${ago(s.last)}</b><span>pēdējā atzīme</span></div>
+      <div class="card"><b>${ago(s.last)}</b><span>pēdējās izmaiņas</span></div>
     </div>
   </section>`;
 }
@@ -195,7 +196,7 @@ function viewGrade(id) {
 function pileRow(p) {
   const d = nDone(p);
   return `<div class="pile ${d === 5 ? "full" : ""}">
-    <div class="pile-name"><b>${esc(p.name)}</b><span class="muted small">${p.count} darbi</span></div>
+    <div class="pile-name"><b>${esc(p.name)}</b><span class="muted small">${darbi(p.count)}</span></div>
     <div class="probs">${P.map((k, i) => `<button class="prob ${p.done && p.done[k] ? "on" : ""}" data-act="toggle" data-id="${esc(p.id)}" data-k="${k}" aria-pressed="${!!(p.done && p.done[k])}" aria-label="${esc(p.name)} ${i + 1}. uzdevums">${i + 1}</button>`).join("")}</div>
     <div class="pile-p">${bar(d * 20)}<span class="small muted">${d}/5</span></div>
   </div>`;
