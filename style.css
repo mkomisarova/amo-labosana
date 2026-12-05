@@ -134,6 +134,28 @@ input.num { width: 90px; }
 .erow.add { padding-top: 12px; border-top: 1px solid var(--line); }
 .edit .erow { margin-bottom: 6px; }
 
+/* Wide screens: stats in a left column, kaudzes as a grid of compact cards */
+@media (min-width: 1100px) {
+  .wrap { max-width: 1600px; }
+  .glayout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+  .gside { position: sticky; top: 100px; }
+  .gside .hero { grid-template-columns: 1fr; gap: 14px; }
+  .gside .cards { grid-template-columns: repeat(2, 1fr); }
+  .gside .pp-row { grid-template-columns: 52px 1fr 48px; }
+  .gside .pp-n { display: none; }
+  .gmain { margin-bottom: 16px; }
+  .piles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .pile {
+    grid-template-columns: 1fr auto; grid-template-areas: "name prog" "probs probs";
+    gap: 6px 8px; padding: 8px;
+  }
+  .pile-name { grid-area: name; flex-direction: row; align-items: baseline; gap: 6px; }
+  .pile-p { grid-area: prog; }
+  .pile-p .bar { width: 44px; flex: none; height: 6px; }
+  .probs { grid-area: probs; gap: 4px; }
+  .prob { flex: 1; width: auto; height: 36px; min-width: 0; }
+}
+
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; }
   .cards { grid-template-columns: repeat(2, 1fr); }

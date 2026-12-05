@@ -179,9 +179,12 @@ function viewGrade(id) {
   const shown = state.onlyOpen && !state.edit ? piles.filter((p) => nDone(p) < 5) : piles;
   return `
   <h1>${esc(g.name)}</h1>
+  <div class="glayout">
+  <aside class="gside">
   ${statCards(s)}
   ${perProblem(s)}
-  <section class="panel">
+  </aside>
+  <section class="panel gmain">
     <div class="list-h">
       <h2>Kaudzes</h2>
       <div class="list-tools">
@@ -192,7 +195,8 @@ function viewGrade(id) {
     ${state.edit ? editPiles(piles, id) : `
       <p class="muted small">Pieskaries uzdevuma numuram, kad tas izlabots visai kaudzei. Vēlreiz pieskaroties — atceļ.</p>
       <div class="piles">${shown.map(pileRow).join("") || `<p class="muted">Viss izlabots! 🎉</p>`}</div>`}
-  </section>`;
+  </section>
+  </div>`;
 }
 
 function pileRow(p) {
