@@ -135,9 +135,9 @@ input.num { width: 90px; }
 .edit .erow { margin-bottom: 6px; }
 
 /* Wide screens: stats in a left column, kaudzes as a grid of compact cards */
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .wrap { max-width: 1600px; }
-  .glayout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+  .glayout { display: grid; grid-template-columns: minmax(260px, 300px) 1fr; gap: 16px; align-items: start; }
   .gside { position: sticky; top: 100px; }
   .gside .hero { grid-template-columns: 1fr; gap: 14px; }
   .gside .cards { grid-template-columns: repeat(2, 1fr); }
