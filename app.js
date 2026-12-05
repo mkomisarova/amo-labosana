@@ -200,15 +200,11 @@ function viewGrade(id) {
   </div>`;
 }
 
-// Wide view: two blocks (A–K, then L–Z and the rest), a column per kaudze.
-const firstHalf = (p) => {
-  const c = p.name.normalize("NFD")[0].toUpperCase();
-  return !/^eng/i.test(p.name) && c >= "A" && c <= "K";
-};
+// Wide view: kaudzes split evenly into two rows, a column per kaudze.
 function matrix(piles) {
   if (!piles.length) return "";
-  const blocks = [piles.filter(firstHalf), piles.filter((p) => !firstHalf(p))].filter((b) => b.length);
-  const n = Math.max(...blocks.map((b) => b.length));
+  const n = Math.ceil(piles.length / 2);
+  const blocks = [piles.slice(0, n), piles.slice(n)].filter((b) => b.length);
   const labels = `<div class="mlabels"><span></span>${P.map((_, i) => `<span>${i + 1}.</span>`).join("")}<span></span></div>`;
   return blocks.map((b) => `<div class="mblock" style="--n:${n}">${labels}${b.map(matrixCol).join("")}</div>`).join("");
 }

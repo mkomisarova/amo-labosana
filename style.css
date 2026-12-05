@@ -137,11 +137,12 @@ input.num { width: 90px; }
 /* Kaudze matrix (wide screens): one column per kaudze, problems 1–5 stacked down */
 .matrix { display: none; }
 .mblock {
-  display: grid; grid-template-columns: 40px repeat(var(--n), minmax(0, 1fr));
-  gap: 0 4px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 40px repeat(var(--n), minmax(0, 46px)); justify-content: center;
+  grid-template-rows: 44px repeat(5, auto) 22px; gap: 4px 4px; margin-bottom: 18px;
 }
 .mblock:last-child { margin-bottom: 0; }
-.mcol, .mlabels { display: grid; grid-template-rows: 44px repeat(5, 38px) 22px; gap: 4px; padding: 4px 3px; border-radius: 10px; }
+/* columns share the block's rows, so the 1.–5. labels line up with the square boxes */
+.mcol, .mlabels { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; padding: 0 3px; border-radius: 10px; }
 .mcol.full { background: var(--good-soft); }
 .mlabels { padding-left: 0; padding-right: 0; }
 .mlabels span { display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: .9rem; font-weight: 600; color: var(--muted); }
@@ -149,7 +150,7 @@ input.num { width: 90px; }
 .mh b { font-size: 1rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mh span { font-size: .72rem; color: var(--muted); }
 .mh.long b { font-size: .8rem; }
-.mcol .prob { width: 100%; height: 100%; min-width: 0; padding: 0; border-radius: 8px; }
+.mcol .prob { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 8px; }
 .mf { text-align: center; font-size: .72rem; color: var(--muted); align-self: center; }
 .mcol.full .mf { color: var(--good); font-weight: 600; }
 
