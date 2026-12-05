@@ -193,11 +193,37 @@ function viewGrade(id) {
       </div>
     </div>
     ${state.edit ? editPiles(piles, id) : `
-      <p class="muted small">Pieskaries uzdevuma numuram, kad tas izlabots visai kaudzei. Vēlreiz pieskaroties — atceļ.</p>
-      <div class="piles">${shown.map(pileRow).join("") || `<p class="muted">Viss izlabots! 🎉</p>`}</div>`}
+      <p class="muted small">Atzīmē uzdevumu, kad tas izlabots visai kaudzei. Vēlreiz pieskaroties — atceļ.</p>
+      <div class="piles">${shown.map(pileRow).join("") || `<p class="muted">Viss izlabots! 🎉</p>`}</div>
+      <div class="matrix">${matrix(shown) || `<p class="muted">Viss izlabots! 🎉</p>`}</div>`}
   </section>
   </div>`;
 }
+
+// Wide view: two blocks (A–K, then L–Z and the rest), a column per kaudze.
+const firstHalf = (p) => {
+  const c = p.name.normalize("NFD")[0].toUpperCase();
+  return !/^eng/i.test(p.name) && c >= "A" && c <= "K";
+};
+function matrix(piles) {
+  if (!piles.length) return "";
+  const blocks = [piles.filter(firstHalf), piles.filter((p) => !firstHalf(p))].filter((b) => b.length);
+  const n = Math.max(...blocks.map((b) => b.length));
+  const labels = `<div class="mlabels"><span></span>${P.map((_, i) => `<span>${i + 1}.</span>`).join("")}<span></span></div>`;
+  return blocks.map((b) => `<div class="mblock" style="--n:${n}">${labels}${b.map(matrixCol).join("")}</div>`).join("");
+}
+function matrixCol(p) {
+  const d = nDone(p);
+  return `<div class="mcol ${d === 5 ? "full" : ""}">
+    <div class="mh ${p.name.length > 2 ? "long" : ""}" title="${esc(p.name)}"><b>${esc(p.name)}</b><span>${p.count}</span></div>
+    ${P.map((k, i) => probBtn(p, k, i, true)).join("")}
+    <div class="mf">${d === 5 ? "✓" : d + "/5"}</div>
+  </div>`;
+}
+const probBtn = (p, k, i, tick) => {
+  const on = !!(p.done && p.done[k]);
+  return `<button class="prob ${on ? "on" : ""}" data-act="toggle" data-id="${esc(p.id)}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.name)} ${i + 1}. uzdevums">${tick ? (on ? "✓" : "") : i + 1}</button>`;
+};
 
 function pileRow(p) {
   const d = nDone(p);

@@ -134,26 +134,37 @@ input.num { width: 90px; }
 .erow.add { padding-top: 12px; border-top: 1px solid var(--line); }
 .edit .erow { margin-bottom: 6px; }
 
-/* Wide screens: stats in a left column, kaudzes as a grid of compact cards */
+/* Kaudze matrix (wide screens): one column per kaudze, problems 1–5 stacked down */
+.matrix { display: none; }
+.mblock {
+  display: grid; grid-template-columns: 40px repeat(var(--n), minmax(0, 1fr));
+  gap: 0 4px; margin-bottom: 18px;
+}
+.mblock:last-child { margin-bottom: 0; }
+.mcol, .mlabels { display: grid; grid-template-rows: 44px repeat(5, 38px) 22px; gap: 4px; padding: 4px 3px; border-radius: 10px; }
+.mcol.full { background: var(--good-soft); }
+.mlabels { padding-left: 0; padding-right: 0; }
+.mlabels span { display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.mh { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; line-height: 1.15; min-width: 0; }
+.mh b { font-size: 1rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mh span { font-size: .72rem; color: var(--muted); }
+.mh.long b { font-size: .8rem; }
+.mcol .prob { width: 100%; height: 100%; min-width: 0; padding: 0; border-radius: 8px; }
+.mf { text-align: center; font-size: .72rem; color: var(--muted); align-self: center; }
+.mcol.full .mf { color: var(--good); font-weight: 600; }
+
+/* Wide screens: stats in a left column, kaudzes as the matrix */
 @media (min-width: 900px) {
   .wrap { max-width: 1600px; }
-  .glayout { display: grid; grid-template-columns: minmax(260px, 300px) 1fr; gap: 16px; align-items: start; }
+  .glayout { display: grid; grid-template-columns: minmax(250px, 290px) 1fr; gap: 16px; align-items: start; }
   .gside { position: sticky; top: 100px; }
   .gside .hero { grid-template-columns: 1fr; gap: 14px; }
   .gside .cards { grid-template-columns: repeat(2, 1fr); }
   .gside .pp-row { grid-template-columns: 52px 1fr 48px; }
   .gside .pp-n { display: none; }
   .gmain { margin-bottom: 16px; }
-  .piles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
-  .pile {
-    grid-template-columns: 1fr auto; grid-template-areas: "name prog" "probs probs";
-    gap: 6px 8px; padding: 8px;
-  }
-  .pile-name { grid-area: name; flex-direction: row; align-items: baseline; gap: 6px; }
-  .pile-p { grid-area: prog; }
-  .pile-p .bar { width: 44px; flex: none; height: 6px; }
-  .probs { grid-area: probs; gap: 4px; }
-  .prob { flex: 1; width: auto; height: 36px; min-width: 0; }
+  .gmain .piles { display: none; }
+  .gmain .matrix { display: block; }
 }
 
 @media (max-width: 720px) {
