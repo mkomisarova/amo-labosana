@@ -1,0 +1,29 @@
+rules_version = '2';
+// No login: anyone with the link can read and edit.
+// Only counts are stored; the rules reject any other fields.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function okName(n) { return n is string && n.size() > 0 && n.size() <= 40; }
+
+    match /grades/{id} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['name', 'order'])
+        && okName(request.resource.data.name)
+        && request.resource.data.order is number;
+    }
+
+    match /piles/{id} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['grade', 'name', 'count', 'done', 'updatedAt'])
+        && request.resource.data.grade is string && request.resource.data.grade.size() <= 40
+        && okName(request.resource.data.name)
+        && request.resource.data.count is int
+        && request.resource.data.count >= 0 && request.resource.data.count <= 5000
+        && request.resource.data.done is map
+        && request.resource.data.done.keys().hasOnly(['p1', 'p2', 'p3', 'p4', 'p5'])
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}
